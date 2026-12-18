@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+:root {
+  --target-size: 24px;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+@media (pointer: coarse) {
+  :root {
+    --target-size: 44px;
+  }
+}
+
+html {
+  scroll-padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+}
+
+body {
+  overflow-wrap: break-word;
+  background: #13111c;
+}
+
+h1, h2, h3 {
+  font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+  text-wrap: balance;
+}
+
+.font-math {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+:where(button, select, input:not([type="checkbox"], [type="radio"])) {
+  min-block-size: var(--target-size);
+}
+
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background: rgba(8, 6, 16, 0.78);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes popIn {
+  0% { transform: scale(0.88); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes feverPulse {
+  0%, 100% { box-shadow: 0 0 24px rgba(236, 72, 153, 0.45); }
+  50% { box-shadow: 0 0 42px rgba(34, 211, 238, 0.65); }
+}
+
+@keyframes floatUpFade {
+  0% { opacity: 1; transform: translate(-50%, 0) scale(0.9); }
+  100% { opacity: 0; transform: translate(-50%, -42px) scale(1.15); }
+}
+
+@keyframes wrongShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+.animate-float {
+  animation: floatSlow 3.4s ease-in-out infinite;
+}
+
+.animate-pop {
+  animation: popIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-fever {
+  animation: feverPulse 1.2s ease-in-out infinite;
+}
+
+.animate-float-up {
+  animation: floatUpFade 0.65s ease-out forwards;
+}
+
+.animate-shake {
+  animation: wrongShake 0.32s ease-in-out;
+}
